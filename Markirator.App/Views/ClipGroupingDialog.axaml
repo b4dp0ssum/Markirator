@@ -1,0 +1,52 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.ImageGrouping"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.ClipGroupingDialog"
+        x:Name="Dialog"
+        x:DataType="vm:ClipGroupingDialogViewModel"
+        Title="Group images (CLIP)" DialogWidth="640"
+        CanDismiss="{Binding CanClose}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:ProcessingDialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryLabel="GROUP"
+                                          Progress="{Binding Progress}" ShowProgress="{Binding IsRunning}"
+                                          ShowStop="{Binding IsRunning}" StopCommand="{Binding StopCommand}"
+                                          PrimaryCommand="{Binding StartCommand}"
+                                          CloseCommand="{Binding CloseCommand}" CanClose="{Binding CanClose}"/>
+    </views:OverlayDialog.HeaderActions>
+    <views:OverlayDialog.HelpText>CLIP ViT-B/32 vision encoder, 224px. Install using Install-Models.ps1.
+Automatic mode finds stable groups; other images appear under Ungrouped.
+Large collections can take longer to cluster, even with cached embeddings.
+Groups are temporary. Files are not moved; LLM and Qdrant are not required.</views:OverlayDialog.HelpText>
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="100,*,Auto" IsEnabled="{Binding CanClose}">
+            <TextBlock Text="CLIP model" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1" Text="{Binding ModelPath}"/>
+            <controls:IconButton Grid.Column="2" Icon="&#xF022E;" Label="OPEN" Command="{Binding BrowseModelCommand}"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="1" IsEnabled="{Binding CanClose}">
+            <CheckBox Content="Determine the number of groups automatically (HDBSCAN)" IsChecked="{Binding Automatic}"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="2" ColumnDefinitions="100,*" IsEnabled="{Binding CanClose}"
+              IsVisible="{Binding IsFixedGroupCountVisible}">
+            <TextBlock Text="Groups" VerticalAlignment="Center"/>
+            <NumericUpDown Grid.Column="1" Value="{Binding GroupCount}" Minimum="1" Maximum="200" Increment="1"
+                           FormatString="0" ShowButtonSpinner="False"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="3" ColumnDefinitions="150,*"
+              IsEnabled="{Binding CanClose}" IsVisible="{Binding Automatic}">
+            <TextBlock Text="Minimum group size" VerticalAlignment="Center"/>
+            <NumericUpDown Grid.Column="1" Value="{Binding MinimumGroupSize}" Minimum="2" Maximum="10000"
+                           Increment="1" FormatString="0" ShowButtonSpinner="False"
+                           ToolTip.Tip="Smallest group to retain (default: 5 images). Lower values allow smaller groups; they do not set the number of groups."/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="4" IsEnabled="{Binding CanClose}">
+            <CheckBox Content="Recompute cached embeddings" IsChecked="{Binding Recompute}"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="5" IsVisible="{Binding IsRunning}">
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" MaxWidth="590"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

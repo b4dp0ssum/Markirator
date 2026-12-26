@@ -1,0 +1,24 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Dialogs"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.ConfirmDialog"
+        x:Name="Dialog"
+        x:DataType="vm:ConfirmDialogViewModel"
+        DialogWidth="400"
+        Title="Confirm"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryIcon="󰆴" PrimaryLabel="DELETE"
+                                PrimaryCommand="{Binding ConfirmCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Grid Classes="form-root" RowDefinitions="Auto">
+
+        <Grid Classes="form-row" Grid.Row="0">
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

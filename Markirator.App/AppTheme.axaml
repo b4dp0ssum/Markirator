@@ -1,0 +1,22 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StyleInclude Source="avares://Markirator.App/Themes/Resources.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/TextBlock.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/TextBox.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Buttons.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/ToggleButton.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Expander.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/CheckBox.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/ScrollBar.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/DataGrid.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Menu.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/TreeView.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Slider.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/NumericUpDown.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/ComboBox.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/AutoCompleteBox.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/TabControl.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/ProgressBar.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Misc.axaml" />
+    <StyleInclude Source="avares://Markirator.App/Themes/Disabled.axaml" />
+</Styles>

@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "path": "FiraCode-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/patched-fonts/FiraCode/Regular/LICENSE"
+    },
+    {
+      "path": "NerdFonts-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/LICENSE"
+    },
+    {
+      "path": "Inter-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/rsms/inter/0a5106e0bde18df09374066bf3a7998e3546307d/LICENSE.txt"
+    },
+    {
+      "path": "Apache-2.0.txt",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    {
+      "path": "glyphs/Codicons-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/codicons/LICENSE.txt"
+    },
+    {
+      "path": "glyphs/FontAwesome-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/font-awesome/LICENSE.txt"
+    },
+    {
+      "path": "glyphs/MaterialDesign-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/materialdesign/LICENSE"
+    },
+    {
+      "path": "glyphs/Octicons-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/octicons/LICENSE"
+    },
+    {
+      "path": "glyphs/Pomicons-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/pomicons/LICENSE"
+    },
+    {
+      "path": "glyphs/PowerlineExtra-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/powerline-extra/LICENSE"
+    },
+    {
+      "path": "glyphs/PowerlineSymbols-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/powerline-symbols/LICENSE.txt"
+    },
+    {
+      "path": "glyphs/WeatherIcons-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/fa7b859994228a9c8759f99c55a8d31ee92a1b5e/src/glyphs/weather-icons/OFL.txt"
+    },
+    {
+      "path": "glyphs/Devicon-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/v2.16.0/LICENSE"
+    },
+    {
+      "path": "glyphs/VorillazDevicons-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/vorillaz/devicons/8947499eeac633315de2a76fde08fc71619dd4ba/LICENSE"
+    },
+    {
+      "path": "glyphs/FontAwesomeExtension-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/AndreLZGava/font-awesome-extension/09d80249058ee8018a45da30add4339289dbb466/LICENCE"
+    },
+    {
+      "path": "glyphs/IECPowerSymbols-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/jloughry/Unicode/805536fb6f93604da985d80e0c6b099f98f8b4d9/LICENSE.txt"
+    },
+    {
+      "path": "glyphs/FontLogos-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/Lukas-W/font-logos/0b10f1ca42d323f27d0e41f2f38c695ff28f0eae/LICENSE"
+    },
+    {
+      "path": "glyphs/SetiUI-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/jesseweed/seti-ui/2d6c5e68b4ded73c92dac291845ee44e1182d511/LICENSE.md"
+    }
+  ]
+}

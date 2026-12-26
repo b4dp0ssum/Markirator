@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+case "$branch" in
+    develop|release) ;;
+    *) exit 0 ;;
+esac
+
+root=$(git rev-parse --show-toplevel)
+if command -v pwsh >/dev/null 2>&1; then
+    exec pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$root/scripts/update-version.ps1" "$@"
+elif command -v powershell.exe >/dev/null 2>&1; then
+    exec powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$root/scripts/update-version.ps1" "$@"
+else
+    echo "Version hook requires PowerShell 7 (pwsh) or Windows PowerShell." >&2
+    exit 1
+fi

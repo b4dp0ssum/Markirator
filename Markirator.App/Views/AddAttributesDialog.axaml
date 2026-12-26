@@ -1,0 +1,66 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Files"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.AddAttributesDialog"
+        x:Name="Dialog"
+        x:DataType="vm:AddAttributesDialogViewModel"
+        Title="Add attributes" TitleSuffix="{Binding TitleSuffix}"
+        DialogWidth="620" DialogHeight="420"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HelpText>Existing attributes are kept. Identical name/value pairs are skipped.</views:OverlayDialog.HelpText>
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}"
+                                PrimaryCommand="{Binding SaveCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+    <views:OverlayDialog.HeaderContent>
+        <Button Classes="icon-action"
+                Command="{Binding #Dialog.((vm:AddAttributesDialogViewModel)DataContext).AddCommand}"
+                ToolTip.Tip="Add attribute" AutomationProperties.Name="Add attribute">
+            <TextBlock Classes="bt-text emoji" Text=""/>
+        </Button>
+    </views:OverlayDialog.HeaderContent>
+    <Grid Classes="form-root add-attributes-form" RowDefinitions="*,Auto">
+        <DataGrid Classes="add-attributes"
+                  ItemsSource="{Binding Attributes}"
+                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                  CanUserResizeColumns="True" CanUserSortColumns="False" CanUserReorderColumns="False"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Name" Width="*" MinWidth="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:AttributeInputViewModel">
+                            <TextBox Text="{Binding Name, Mode=TwoWay}" Watermark="Name"
+                                     AutomationProperties.Name="Attribute name"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Value" Width="*" MinWidth="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:AttributeInputViewModel">
+                            <TextBox Text="{Binding Value, Mode=TwoWay}" Watermark="Value"
+                                     AutomationProperties.Name="Attribute value"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="40" MinWidth="40" CanUserResize="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:AttributeInputViewModel">
+                            <Button Classes="icon-action"
+                                    Command="{Binding $parent[views:AddAttributesDialog].((vm:AddAttributesDialogViewModel)DataContext).RemoveCommand}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip.Tip="Remove attribute" AutomationProperties.Name="Remove attribute">
+                                <TextBlock Classes="bt-text emoji" Text="󰆴"/>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Grid Grid.Row="1" Classes="form-row"
+              IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Foreground="OrangeRed"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

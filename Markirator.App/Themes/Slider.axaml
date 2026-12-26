@@ -1,0 +1,67 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <!-- Fluent sets this resource directly on the thumb, above ordinary style setters. -->
+        <SolidColorBrush x:Key="SliderThumbBackground" Color="{DynamicResource SystemOrangeDim}" />
+    </Styles.Resources>
+
+    <Style Selector="Slider">
+        <Setter Property="Foreground" Value="{DynamicResource SystemOrangeDim}" />
+        <Setter Property="Background" Value="{DynamicResource SystemBgMediumDark}" />
+        <Setter Property="Height" Value="{DynamicResource DefaultHeight}" />
+        <Setter Property="MinHeight" Value="16" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="Margin" Value="0" />
+
+        <Style Selector="^ /template/ Track">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <!-- Match Fluent's TickPlacement triggers so IsVisible overrides them. -->
+        <Style Selector="^[TickPlacement=TopLeft] /template/ TickBar,
+                         ^[TickPlacement=BottomRight] /template/ TickBar,
+                         ^[TickPlacement=Outside] /template/ TickBar">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Height" Value="0" />
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^ /template/ RepeatButton">
+            <Setter Property="Background" Value="{DynamicResource SystemBgMediumDark}" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
+
+        <Style Selector="^ /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource SystemOrangeDim}" />
+        </Style>
+
+        <Style Selector="^ /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Background" Value="{DynamicResource SystemBgMediumDark}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ RepeatButton#PART_DecreaseButton, ^:pressed /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource SystemOrangeDim}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ RepeatButton#PART_IncreaseButton, ^:pressed /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Background" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^ /template/ Thumb">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Width="10" Height="10" CornerRadius="10"
+                            Background="{TemplateBinding Background}" />
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Thumb, ^:pressed /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource SystemOrange}" />
+        </Style>
+    </Style>
+
+</Styles>

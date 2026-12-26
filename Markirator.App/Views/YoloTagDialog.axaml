@@ -1,0 +1,72 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Tagging"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        xmlns:yolo="using:Markirator.Core.Inference.Yolo"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="420"
+        x:Class="Markirator.App.Views.YoloTagDialog"
+        x:Name="Dialog"
+        x:DataType="vm:YoloTagDialogViewModel"
+        Title="YOLO Tagging"
+        DialogWidth="560"
+        CanDismiss="{Binding CanClose}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:ProcessingDialogActions DataContext="{Binding #Dialog.DataContext}"
+                                          Progress="{Binding Progress}" ShowProgress="{Binding IsRunning}"
+                                          ShowStop="{Binding IsRunning}" StopCommand="{Binding CancelCommand}"
+                                          PrimaryCommand="{Binding StartTaggingCommand}"
+                                          CloseCommand="{Binding CloseCommand}" CanClose="{Binding CanClose}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Design.DataContext>
+        <vm:YoloTagDialogViewModel/>
+    </Design.DataContext>
+
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto,Auto">
+
+        <!-- ONNX File -->
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="80,*,Auto" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="ONNX File" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1" Text="{Binding ModelPath}"/>
+            <controls:IconButton Grid.Column="2" Icon="&#xF022E;" Label="OPEN" Command="{Binding BrowseModelPathCommand}"/>
+        </Grid>
+
+        <!-- Mode -->
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="80,*" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="Mode" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding AvailableModes}"
+                      SelectedItem="{Binding Mode}"
+                      HorizontalAlignment="Stretch"
+                      Height="{DynamicResource DefaultHeight}"/>
+        </Grid>
+
+        <!-- Confidence -->
+        <Grid Classes="form-row" Grid.Row="2" ColumnDefinitions="80,*,40" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="Confidence" VerticalAlignment="Center"/>
+            <Slider Grid.Column="1"
+                    Minimum="0.05" Maximum="0.95"
+                    Value="{Binding Confidence}"
+                    TickPlacement="BottomRight"/>
+            <TextBlock Classes="form-field" Grid.Column="2"
+                       Text="{Binding Confidence, StringFormat={}{0:F2}}"
+                       VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Max Tags Count -->
+        <Grid Classes="form-row" Grid.Row="3" ColumnDefinitions="118,*" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="Max. Tags Count" VerticalAlignment="Center"/>
+            <NumericUpDown Grid.Column="1"
+                           Value="{Binding TopK}"
+                           Minimum="1" Maximum="100" Increment="1"
+                           HorizontalAlignment="Stretch"
+                           Height="{DynamicResource DefaultHeight}"
+                           ShowButtonSpinner="False"/>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

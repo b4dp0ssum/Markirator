@@ -1,0 +1,215 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Grid ===== -->
+    <Style Selector="DataGrid">
+        <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        <Setter Property="GridLinesVisibility" Value="All" />
+        <!-- DataGrid rounds fractional column widths up, but rounds header positions
+             independently. Adjacent headers can overlap and cover the 1px separator. -->
+        <Setter Property="UseLayoutRounding" Value="False" />
+    </Style>
+
+    <Style Selector="DataGrid /template/ DataGridRowsPresenter#PART_RowsPresenter">
+        <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+
+    <!-- Hairline separating the cells from the vertical scrollbar. The brush travels through the
+         scrollbar's TemplateBinding; the thickness is not template-bound, so it is set on the part. -->
+    <Style Selector="DataGrid /template/ ScrollBar#PART_VerticalScrollbar">
+        <Setter Property="BorderBrush" Value="{DynamicResource DataGridGridLinesBrush}" />
+    </Style>
+
+    <Style Selector="ScrollBar#PART_VerticalScrollbar /template/ Border#VerticalRoot">
+        <Setter Property="BorderThickness" Value="1 0 0 0" />
+    </Style>
+
+    <!-- ===== Column header ===== -->
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource SystemBgDark}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="Padding" Value="6,4,0,0" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+    </Style>
+
+    <Style Selector="DataGridColumnHeader:pointerover">
+        <Setter Property="Background" Value="{DynamicResource SystemBgLightDark}" />
+    </Style>
+
+    <Style Selector="DataGridColumnHeader:pressed">
+        <Setter Property="Background" Value="{DynamicResource SystemBgMediumDark}" />
+    </Style>
+
+    <!-- ===== Cell ===== -->
+    <Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="DataGridCell">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="CellBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <!-- Do not use the Fluent template's *,Auto columns here: a no-wrap
+                         TextBlock can push the auto column (and grid line) outside the cell. -->
+                    <Grid Name="PART_CellRoot">
+                        <Rectangle Name="CurrencyVisual"
+                                   IsVisible="False"
+                                   IsHitTestVisible="False"
+                                   Fill="Transparent"
+                                   Stroke="{DynamicResource DataGridCurrencyVisualPrimaryBrush}"
+                                   StrokeThickness="1" />
+                        <Grid Name="FocusVisual" IsVisible="False" IsHitTestVisible="False">
+                            <Rectangle Fill="Transparent"
+                                       Stroke="{DynamicResource DataGridCellFocusVisualPrimaryBrush}"
+                                       StrokeThickness="2" />
+                            <Rectangle Margin="2"
+                                       Fill="Transparent"
+                                       Stroke="{DynamicResource DataGridCellFocusVisualSecondaryBrush}"
+                                       StrokeThickness="1" />
+                        </Grid>
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          ClipToBounds="True" />
+                        <Rectangle Name="InvalidVisualElement"
+                                   IsVisible="False"
+                                   IsHitTestVisible="False"
+                                   Stroke="{DynamicResource DataGridCellInvalidBrush}"
+                                   StrokeThickness="1" />
+                        <Rectangle Name="PART_RightGridLine"
+                                   Width="1"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Stretch"
+                                   IsHitTestVisible="False"
+                                   Fill="{DynamicResource DataGridFillerColumnGridLinesBrush}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="DataGrid.panel-content">
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgMediumDark}" />
+    </Style>
+
+    <Style Selector="DataGrid.panel-content DataGridColumnHeader">
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgMediumDark}" />
+    </Style>
+
+    <!-- Fluent draws this separator over the column headers' bottom borders. -->
+    <Style Selector="DataGrid.panel-content /template/ Rectangle#PART_ColumnHeadersAndRowsSeparator">
+        <Setter Property="Fill" Value="{DynamicResource SystemBgMediumDark}" />
+    </Style>
+
+    <!-- ===== Row ===== -->
+    <Style Selector="DataGridRow">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style Selector="DataGridRow:selected /template/ Rectangle">
+        <Setter Property="Fill" Value="{DynamicResource SystemAquaDim}" />
+        <Setter Property="Opacity" Value="0.1" />
+    </Style>
+
+    <Style Selector="DataGrid.restore-matches">
+        <!-- The status bar supplies the lower separator. -->
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+
+    <Style Selector="DataGrid.restore-matches DataGridRow">
+        <Setter Property="Height" Value="52" />
+    </Style>
+
+    <Style Selector="DataGrid.restore-matches TextBlock.restore-cell">
+        <Setter Property="Margin" Value="6,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="DataGrid.restore-matches ComboBox">
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Margin" Value="4,0" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource SystemOrangeDim}" />
+    </Style>
+
+    <!-- Fluent overrides the placeholder brush on focus/press; keep the hint muted. -->
+    <Style Selector="DataGrid.restore-matches ComboBox:not(:disabled) /template/ TextBlock#PlaceholderTextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource SystemOrangeDim}" />
+    </Style>
+
+    <Style Selector="DataGrid.restore-matches CheckBox">
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys, DataGrid.select-set, DataGrid.add-attributes">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- Inline editors in the manual tagging shortcuts and bulk attributes tables. -->
+    <Style Selector="DataGrid.tagging-hotkeys TextBox, DataGrid.add-attributes TextBox">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys TextBox:pointerover /template/ Border#PART_BorderElement, DataGrid.add-attributes TextBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys TextBox:pointerover, DataGrid.add-attributes TextBox:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys TextBox:focus:pointerover, DataGrid.add-attributes TextBox:focus:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys DataGridRow:pointerover:not(:selected) /template/ Rectangle, DataGrid.add-attributes DataGridRow:pointerover:not(:selected) /template/ Rectangle">
+        <Setter Property="Fill" Value="Transparent" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys TextBox:focus /template/ Border#PART_BorderElement, DataGrid.add-attributes TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style Selector="DataGrid.tagging-hotkeys Button, DataGrid.add-attributes Button">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+</Styles>

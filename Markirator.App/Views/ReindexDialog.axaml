@@ -1,0 +1,26 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Galleries"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.ReindexDialog"
+        x:Name="Dialog"
+        x:DataType="vm:ReindexDialogViewModel"
+        DialogWidth="520"
+        Title="Reindex"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryIcon="" PrimaryLabel="REINDEX"
+                                PrimaryCommand="{Binding ConfirmCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto">
+        <Grid Classes="form-row" ColumnDefinitions="Auto,*">
+            <TextBlock Text="Strategy" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Strategies}" SelectedItem="{Binding Strategy}"
+                      HorizontalAlignment="Stretch"/>
+        </Grid>
+        <Grid Grid.Row="1" Classes="form-row">
+            <TextBlock Classes="note" Text="{Binding Description}" TextWrapping="Wrap"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

@@ -1,0 +1,155 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <!-- Override Fluent theme popup brush resources.
+             Border#PopupBorder uses these via DynamicResource, so this is
+             the only reliable way to reach content rendered in a separate PopupRoot. -->
+        <SolidColorBrush x:Key="ComboBoxDropDownBackground"             Color="{StaticResource SystemBgDark}" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush"            Color="{StaticResource SystemBgLight}" />
+
+        <!-- ComboBoxItem background states -->
+        <SolidColorBrush x:Key="ComboBoxItemBackground"                 Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver"      Color="{StaticResource SystemBgLightDark}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed"          Color="{StaticResource SystemBgMediumDark}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected"         Color="{StaticResource SystemBgMediumDark}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{StaticResource SystemBgMediumLight}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed"  Color="{StaticResource SystemBgMediumDark}" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled"         Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedDisabled" Color="{StaticResource SystemBgLightDark}" />
+
+        <!-- ComboBoxItem border states (transparent — no separate border) -->
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrush"                         Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushPointerOver"              Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushPressed"                  Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected"                 Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver"      Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed"          Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushDisabled"                 Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedDisabled"         Color="Transparent" />
+
+        <!-- ComboBoxItem foreground states -->
+        <SolidColorBrush x:Key="ComboBoxItemForeground"                 Color="{StaticResource SystemFgLight}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver"      Color="{StaticResource SystemFgBright}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundPressed"          Color="{StaticResource SystemFgBrightest}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelected"         Color="{StaticResource SystemOrange}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{StaticResource SystemOrange}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed"  Color="{StaticResource SystemOrange}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundDisabled"         Color="{StaticResource SystemFgLight}" />
+        <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedDisabled" Color="{StaticResource SystemFgLight}" />
+    </Styles.Resources>
+
+    <!-- ===== Host control ===== -->
+
+    <Style Selector="ComboBox">
+        <Setter Property="Height" Value="{DynamicResource DefaultHeight}" />
+        <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <Style Selector="^ /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^:focus">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^:focus /template/ Border#Background">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^[IsDropDownOpen=true]">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^[IsDropDownOpen=true] /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^[IsDropDownOpen=false] /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ PathIcon#DropDownGlyph, ^:focus /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^[IsDropDownOpen=true] /template/ PathIcon#DropDownGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+    </Style>
+
+    <!-- Inline grid editors use the cell's grid lines, not a second outline.
+         Both Fluent background layers bind their thickness to the host. -->
+    <Style Selector="DataGrid ComboBox">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- ===== Scrollbar inside popup ===== -->
+
+    <Style Selector="ComboBox ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="8" />
+        <Setter Property="MinWidth" Value="8" />
+    </Style>
+
+    <Style Selector="ComboBox ScrollBar /template/ Border">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+    <Style Selector="ComboBox ScrollBar /template/ Thumb">
+        <Setter Property="Background" Value="{DynamicResource SystemBgMediumLight}" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="MinHeight" Value="20" />
+    </Style>
+
+    <Style Selector="ComboBox ScrollBar /template/ Thumb:pointerover">
+        <Setter Property="Background" Value="{DynamicResource SystemFgMedium}" />
+    </Style>
+
+    <Style Selector="ComboBox ScrollBar /template/ Thumb:pressed">
+        <Setter Property="Background" Value="{DynamicResource SystemFgMediumBright}" />
+    </Style>
+
+    <Style Selector="ComboBox ScrollBar /template/ RepeatButton">
+        <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Height" Value="0" />
+    </Style>
+
+    <!-- ===== ComboBoxItem ===== -->
+
+    <Style Selector="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Margin" Value="0" />
+
+        <Style Selector="^ /template/ Border#LayoutRoot">
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
+    </Style>
+
+</Styles>

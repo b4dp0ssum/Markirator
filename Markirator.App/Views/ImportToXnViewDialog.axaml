@@ -1,0 +1,46 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Tagging"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="120"
+        x:Class="Markirator.App.Views.ImportToXnViewDialog"
+        x:Name="Dialog"
+        x:DataType="vm:ImportToXnViewDialogViewModel"
+        Title="Import to XnView"
+        DialogWidth="480"
+        CanDismiss="{Binding CanClose}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:ProcessingDialogActions DataContext="{Binding #Dialog.DataContext}"
+                                          ShowStop="{Binding IsRunning}" StopCommand="{Binding CancelCommand}"
+                                          PrimaryCommand="{Binding StartCommand}"
+                                          CloseCommand="{Binding CloseCommand}" CanClose="{Binding CanClose}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Design.DataContext>
+        <vm:ImportToXnViewDialogViewModel/>
+    </Design.DataContext>
+
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto">
+
+        <!-- Database Folder -->
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="120,*" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="Database Folder" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1"
+                     Text="{Binding DbFolder}"
+                     Watermark="Path to XnView.db folder"/>
+        </Grid>
+
+        <!-- Images Catalog -->
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="120,*" IsEnabled="{Binding CanClose}">
+            <TextBlock Grid.Column="0" Text="Images Catalog" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1"
+                     Text="{Binding ImagesCatalogPath}"
+                     Watermark="Root path of images catalog"/>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

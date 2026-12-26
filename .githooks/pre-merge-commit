@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+case "$branch" in
+    develop|release)
+        # Git has already frozen the merge tree; staging a version change here
+        # would not include it in that tree. Let Git save the pending merge.
+        echo "Version hook: merge prepared; run 'git commit' to include the updated version." >&2
+        echo "For future merges, use 'git merge --no-ff --no-commit <branch>', then 'git commit'." >&2
+        exit 1
+        ;;
+    *) exit 0 ;;
+esac

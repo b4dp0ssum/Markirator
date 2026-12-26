@@ -1,0 +1,39 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Galleries"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.GalleryEditorDialog"
+        x:Name="Dialog"
+        x:DataType="vm:GalleryEditorDialogViewModel"
+        DialogWidth="420"
+        Title="Edit Gallery"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}"
+                                PrimaryCommand="{Binding OkCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto">
+
+        <!-- Gallery Name -->
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="90,*">
+            <TextBlock Grid.Column="0" Text="Name" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1" Text="{Binding Name}"/>
+        </Grid>
+
+        <!-- Root Path -->
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="90,*,Auto">
+            <TextBlock Grid.Column="0" Text="Root Path" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1" Text="{Binding RootPath}"/>
+            <controls:IconButton Grid.Column="2" Icon="&#xF07C;" Label="OPEN" Command="{Binding BrowseFolderCommand}"/>
+        </Grid>
+
+        <!-- Regex -->
+        <Grid Classes="form-row" Grid.Row="2" ColumnDefinitions="90,*">
+            <TextBlock Grid.Column="0" Text="Regex" VerticalAlignment="Center"/>
+            <TextBox Classes="single-line" Grid.Column="1" Text="{Binding Regex}"/>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

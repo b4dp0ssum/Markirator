@@ -1,0 +1,37 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.ImageGrouping"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.PerceptualGroupingDialog"
+        x:Name="Dialog"
+        x:DataType="vm:PerceptualGroupingDialogViewModel"
+        Title="Find similar copies (pHash)" DialogWidth="640"
+        CanDismiss="{Binding CanClose}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:ProcessingDialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryLabel="GROUP"
+                                          Progress="{Binding Progress}" ShowProgress="{Binding IsRunning}"
+                                          ShowStop="{Binding IsRunning}" StopCommand="{Binding StopCommand}"
+                                          PrimaryCommand="{Binding StartCommand}"
+                                          CloseCommand="{Binding CloseCommand}" CanClose="{Binding CanClose}"/>
+    </views:OverlayDialog.HeaderActions>
+    <views:OverlayDialog.HelpText>Finds candidate duplicates and slightly modified copies, including resized or recompressed images.
+Every pair in a group must be within the selected hash distance.
+pHash compares structure, not meaning or exact file content; flat images and different colours can collide. Crops, rotations and large edits may not match.
+Groups are temporary. Nothing is moved or deleted. Review candidates manually.</views:OverlayDialog.HelpText>
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto">
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="150,*" IsEnabled="{Binding CanClose}">
+            <TextBlock Text="Max. hash distance" VerticalAlignment="Center"/>
+            <NumericUpDown Grid.Column="1" Value="{Binding MaxDistance}" Minimum="0" Maximum="64" Increment="1"
+                           FormatString="0" ShowButtonSpinner="False"
+                           ToolTip.Tip="Number of different bits in 64-bit pHash. Start with 6. Lower is stricter; high values may group unrelated images. 0 means equal hashes, not necessarily equal files."/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="1" IsEnabled="{Binding CanClose}">
+            <CheckBox Content="Recompute cached hashes" IsChecked="{Binding Recompute}"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="2" IsVisible="{Binding IsRunning}">
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" MaxWidth="590"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

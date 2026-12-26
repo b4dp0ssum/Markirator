@@ -1,0 +1,28 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Markirator.App.App"
+             xmlns:local="using:Markirator.App"
+             xmlns:converters="using:Markirator.App.Converters"
+             RequestedThemeVariant="Dark">
+             <!-- The app palette is Gruvbox dark, so the variant is pinned to "Dark":
+                  this also makes Windows render the native window title bars dark. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Markirator.App/AppTheme.axaml" />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    </Application.Styles>
+
+    <Application.Resources>
+        <converters:BoolToIconConverter x:Key="BoolToIconConverter"/>
+        <converters:BoolToBoldConverter x:Key="BoolToBoldConverter"/>
+        <converters:NullToBoolConverter x:Key="NullToBoolConverter"/>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        <converters:HasItemsConverter x:Key="HasItemsConverter"/>
+        <converters:FolderIconConverter x:Key="FolderIconConverter"/>
+    </Application.Resources>
+</Application>

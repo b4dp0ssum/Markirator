@@ -1,0 +1,91 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="NumericUpDown">
+        <Setter Property="Height" Value="{DynamicResource DefaultHeight}" />
+        <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner">
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ ButtonSpinner#PART_Spinner, ^:focus-within /template/ ButtonSpinner#PART_Spinner">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ Border">
+            <Setter Property="CornerRadius" Value="{Binding $parent[ButtonSpinner].CornerRadius}" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBox#PART_TextBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBox#PART_TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBox#PART_TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^ /template/ TextBox#PART_TextBox:focus">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinWidth" Value="20" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        </Style>
+
+        <!-- TemplateBinding outranks plain style setters. Use an explicit rest state
+             so transparency wins here just as it does in the hover/pressed states. -->
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton:not(:pointerover):not(:pressed) /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton:pointerover PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton:pressed PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMediumBright}" />
+        </Style>
+
+        <Style Selector="^ /template/ ButtonSpinner#PART_Spinner /template/ RepeatButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        </Style>
+    </Style>
+
+</Styles>

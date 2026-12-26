@@ -1,0 +1,56 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+                     xmlns:views="using:Markirator.App.Views"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:vm="using:Markirator.App.ViewModels.Search"
+                     xmlns:controls="using:Markirator.App.Views.Controls"
+                     x:Class="Markirator.App.Views.FileSearchDialog"
+                     x:Name="Dialog"
+                     x:DataType="vm:FileSearchDialogViewModel"
+                     Title="Search / filter files"
+                     DialogWidth="680"
+                     Background="{DynamicResource SystemBgDarkest}"
+                     HelpText="All search types use the selected gallery or directory. Include subdirectories searches the current directory and all nested directories; turn it off to search only the current directory (the root folder when a gallery is selected).&#10;&#10;Description: search generated LLM descriptions with a phrase, e.g. a red car on a snowy road.&#10;&#10;Tags / attributes: filter by tags and attributes. Matching is case-insensitive. Examples: cat, dog; (cat OR dog) AND NOT indoors; @User_Rate; NOT @User_Rate; @User_Rate = 1; @User_Rate = &quot;&quot;.&#10;Priority: NOT &gt; AND &gt; OR. Comma means AND. Use double quotes for literal tags, attribute names or values containing special characters.&#10;&#10;Face: select a reference photo.&#10;&#10;Lower minimum relevance finds more matches; higher values keep only close matches.">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}"
+                                PrimaryLabel="APPLY" PrimaryIcon=""
+                                PrimaryCommand="{Binding ApplyCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <Grid Classes="form-row" ColumnDefinitions="140,*">
+            <TextBlock Text="Search type" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding SearchTypes}"
+                      SelectedItem="{Binding SelectedSearchType}" HorizontalAlignment="Stretch"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="140,*" IsVisible="{Binding IsDescriptionSearch}">
+            <TextBlock Text="Description" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding DescriptionQuery}"
+                     Watermark="A red car on a snowy road"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="2" ColumnDefinitions="140,*" IsVisible="{Binding IsTagSearch}">
+            <TextBlock Text="Expression" VerticalAlignment="Center"/>
+            <AutoCompleteBox x:Name="TagQueryBox" Grid.Column="1"
+                             Text="{Binding TagExpression, Mode=TwoWay}" ItemsSource="{Binding AllTags}"
+                             FilterMode="Custom" MaxDropDownHeight="240"
+                             Watermark="(cat OR dog) AND NOT indoors"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="3" ColumnDefinitions="140,*,Auto" IsVisible="{Binding IsFaceSearch}">
+            <TextBlock Text="Reference photo" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding ImagePath}" Watermark="Select an image file"/>
+            <Button Grid.Column="2" Command="{Binding BrowseImageCommand}" Content="BROWSE..." Margin="6,0,0,0"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="4" ColumnDefinitions="140,Auto,*" IsVisible="{Binding HasScoreThreshold}">
+            <TextBlock Text="Minimum relevance" VerticalAlignment="Center"/>
+            <NumericUpDown Grid.Column="1" Value="{Binding ScoreThreshold}" Width="160"
+                           Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00"/>
+            <TextBlock Grid.Column="2" Text="Lower: more matches; higher: closer matches."
+                       TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0,0,0" Opacity="0.65"/>
+        </Grid>
+        <Grid Classes="form-row" Grid.Row="5">
+            <CheckBox Content="Include subdirectories" IsChecked="{Binding IncludeSubdirectories, Mode=TwoWay}"/>
+        </Grid>
+        <Grid x:Name="ValidationRow" Classes="form-row" Grid.Row="6"
+              IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding ValidationMessage}" TextWrapping="Wrap"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

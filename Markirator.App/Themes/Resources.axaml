@@ -1,0 +1,154 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls">
+    <Styles.Resources>
+
+        <!-- ControlThemes -->
+        <ControlTheme TargetType="ToggleButton" x:Key="TreeViewChevronButton">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Width" Value="{StaticResource TreeViewItemExpandCollapseChevronSize}" />
+            <Setter Property="Height" Value="{StaticResource TreeViewItemExpandCollapseChevronSize}" />
+            <Setter Property="Foreground" Value="{DynamicResource TreeViewItemForeground}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent"
+                            Width="{TemplateBinding Width}"
+                            Height="{TemplateBinding Height}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="ChevronText"
+                                   Text="+"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ TextBlock#ChevronText">
+                <Setter Property="Text" Value="-" />
+            </Style>
+        </ControlTheme>
+
+        <!-- Background Colors (Gruvbox dark) -->
+        <Color x:Key="SystemBgDarkest">#1D2021</Color>
+        <Color x:Key="SystemBgDark">#282828</Color>
+        <Color x:Key="SystemBgLightDark">#3C3836</Color>
+        <Color x:Key="SystemBgMediumDark">#504945</Color>
+        <Color x:Key="SystemBgMediumLight">#665C54</Color>
+        <Color x:Key="SystemBgLight">#7C6F64</Color>
+
+        <!-- Foreground Colors -->
+        <Color x:Key="SystemFgBrightest">#FBF1C7</Color>
+        <Color x:Key="SystemFgBright">#EBDBB2</Color>
+        <Color x:Key="SystemFgMediumBright">#D5C4A1</Color>
+        <Color x:Key="SystemFgMedium">#BDAE93</Color>
+        <Color x:Key="SystemFgLight">#A89984</Color>
+
+        <!-- Accent Colors -->
+        <Color x:Key="SystemRedDim">#CC2412</Color>
+        <Color x:Key="SystemGreenDim">#98971A</Color>
+        <Color x:Key="SystemYellowDim">#D79921</Color>
+        <Color x:Key="SystemBlueDim">#458588</Color>
+        <Color x:Key="SystemPurpleDim">#B16286</Color>
+        <Color x:Key="SystemAquaDim">#689D6A</Color>
+        <Color x:Key="SystemGrayDim">#A89984</Color>
+        <Color x:Key="SystemOrangeDim">#D65D0E</Color>
+
+        <Color x:Key="SystemRed">#FB4934</Color>
+        <Color x:Key="SystemGreen">#B8BB26</Color>
+        <Color x:Key="SystemYellow">#FABD2F</Color>
+        <Color x:Key="SystemBlue">#83A598</Color>
+        <Color x:Key="SystemPurple">#D3869B</Color>
+        <Color x:Key="SystemAqua">#8EC07C</Color>
+        <Color x:Key="SystemGray">#928374</Color>
+        <Color x:Key="SystemOrange">#FE8019</Color>
+
+        <!-- Font Families -->
+        <FontFamily x:Key="BaseFontFamily">avares://Markirator.App/Assets/Fonts/FiraCode/FiraCodeNerdFontPropo-Regular.ttf#FiraCode</FontFamily>
+        <FontFamily x:Key="BoldFontFamily">avares://Markirator.App/Assets/Fonts/FiraCode/FiraCodeNerdFontPropo-Bold.ttf#FiraCode</FontFamily>
+
+        <!-- Font Sizes -->
+        <x:Double x:Key="BaseFontSize">11</x:Double>
+        <x:Double x:Key="H1FontSize">36</x:Double>
+        <x:Double x:Key="H2FontSize">28</x:Double>
+        <x:Double x:Key="H3FontSize">22.4</x:Double>
+        <x:Double x:Key="H4FontSize">19.2</x:Double>
+        <x:Double x:Key="H5FontSize">17.6</x:Double>
+        <x:Double x:Key="H6FontSize">16</x:Double>
+        <x:Double x:Key="H7FontSize">13</x:Double>
+
+        <!-- Layout -->
+        <x:Double x:Key="DefaultHeight">27</x:Double>
+        <Thickness x:Key="DefaultPaddingFull">4</Thickness>
+        <Thickness x:Key="DefaultPaddingLeft">4,0,0,0</Thickness>
+        <Thickness x:Key="DefaultPaddingTop">0,4,0,0</Thickness>
+        <Thickness x:Key="RowMargin">0,6,0,0</Thickness>
+        <Thickness x:Key="ColumnMargin">6,0,0,0</Thickness>
+
+        <!-- Semantic Brushes -->
+        <SolidColorBrush x:Key="PrimaryBrush"       Color="{StaticResource SystemOrangeDim}" />
+        <SolidColorBrush x:Key="BackgroundBrush"    Color="{StaticResource SystemBgDarkest}" />
+        <SolidColorBrush x:Key="SurfaceBrush"       Color="{StaticResource SystemBgDark}" />
+        <SolidColorBrush x:Key="BorderBrush"        Color="{StaticResource SystemBgLight}" />
+        <SolidColorBrush x:Key="TextPrimaryBrush"   Color="{StaticResource SystemFgBrightest}" />
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource SystemFgLight}" />
+        <SolidColorBrush x:Key="SuccessBrush"       Color="{StaticResource SystemGreenDim}" />
+        <SolidColorBrush x:Key="WarningBrush"       Color="{StaticResource SystemYellowDim}" />
+        <SolidColorBrush x:Key="ErrorBrush"         Color="{StaticResource SystemRedDim}" />
+
+        <!-- Disabled controls: opaque surfaces, neutral graphite text and borders.
+             Do not dim whole controls: nested inputs would be dimmed twice. -->
+        <SolidColorBrush x:Key="ControlDisabledBackgroundBrush" Color="{StaticResource SystemBgDark}" />
+        <SolidColorBrush x:Key="ControlDisabledForegroundBrush" Color="#686868" />
+        <SolidColorBrush x:Key="ControlDisabledBorderBrush" Color="#454545" />
+
+        <!-- TreeView Resources -->
+        <x:Double x:Key="TreeViewItemIndent">8</x:Double>
+        <x:Double x:Key="TreeViewItemExpandCollapseChevronSize">12</x:Double>
+        <Thickness x:Key="TreeViewItemExpandCollapseChevronMargin">2,0,2,0</Thickness>
+
+        <converters:MarginMultiplierConverter Indent="{StaticResource TreeViewItemIndent}"
+                                              Left="True"
+                                              x:Key="TreeViewItemLeftMarginConverter" />
+
+        <Color x:Key="TreeViewItemSelectionIndicatorForeground">#FE8019</Color>
+
+        <SolidColorBrush x:Key="TreeViewItemForeground"              Color="{StaticResource SystemFgLight}" />
+        <SolidColorBrush x:Key="TreeViewItemBackground"              Color="Transparent" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrush"             Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundPointerOver"   Color="{StaticResource SystemFgBright}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver"   Color="{StaticResource SystemBgLightDark}" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushPointerOver"  Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundPressed"       Color="{StaticResource SystemFgBrightest}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundPressed"       Color="{StaticResource SystemBgMediumDark}" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushPressed"      Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundDisabled"      Color="{StaticResource SystemFgLight}" Opacity="0.4" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundDisabled"      Color="Transparent" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushDisabled"     Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundSelected"              Color="{StaticResource SystemOrange}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelected"              Color="{StaticResource SystemBgMediumDark}" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected"             Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPointerOver"   Color="{StaticResource SystemOrange}" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver"   Color="{StaticResource SystemBgMediumLight}" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver"  Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItemForegroundSelectedDisabled"      Color="{StaticResource SystemFgLight}" Opacity="0.4" />
+        <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled"      Color="{StaticResource SystemBgLightDark}" />
+        <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedDisabled"     Color="Transparent" />
+
+        <SolidColorBrush x:Key="TreeViewItem/Line/Color" Color="Transparent" />
+
+        <!-- Slider Resources -->
+        <GridLength x:Key="SliderPreContentMargin">2</GridLength>
+        <GridLength x:Key="SliderPostContentMargin">2</GridLength>
+        <x:Double x:Key="SliderHorizontalHeight">16</x:Double>
+        <x:Double x:Key="SliderTrackThemeHeight">3</x:Double>
+
+    </Styles.Resources>
+</Styles>

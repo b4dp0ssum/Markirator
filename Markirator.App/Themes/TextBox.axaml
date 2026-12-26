@@ -1,0 +1,82 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="TextBox">
+        <Setter Property="Height" Value="{DynamicResource DefaultHeight}" />
+        <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemBgLight}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource SystemFgMedium}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource SystemBgMediumDark}" />
+        <Setter Property="MinHeight" Value="24" />
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        </Style>
+
+        <Style Selector="^:focus">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+
+        <Style Selector="^:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFgMedium}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource SystemBgDarkest}" />
+        </Style>
+
+        <Style Selector="^:focus:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFgMedium}" />
+        </Style>
+    </Style>
+
+    <!-- Hide scrollbar chrome for single-line inputs, but keep scrolling to the caret. -->
+    <Style Selector="TextBox[AcceptsReturn=False], TextBox.single-line">
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
+    </Style>
+
+    <Style Selector="TextBox.dialog-message">
+        <Setter Property="Height" Value="NaN" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+
+    <Style Selector="TextBox.dialog-message.processing-report">
+        <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,Courier New,monospace" />
+    </Style>
+
+    <Style Selector="TextBox.form-field">
+        <Setter Property="Margin" Value="{DynamicResource ColumnMargin}" />
+    </Style>
+
+    <Style Selector="Grid.error-dialog-form TextBox">
+        <Setter Property="Padding" Value="4,2" />
+    </Style>
+
+    <Style Selector="TextBox.inner">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+
+        <Style Selector="^:focus">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="^:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </Style>
+
+</Styles>

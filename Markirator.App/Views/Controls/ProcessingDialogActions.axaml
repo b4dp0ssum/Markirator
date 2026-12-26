@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Markirator.App.Views.Controls"
+             x:Class="Markirator.App.Views.Controls.ProcessingDialogActions"
+             x:Name="root">
+    <controls:DialogActions PrimaryCommand="{Binding #root.PrimaryCommand}"
+                            PrimaryLabel="{Binding #root.PrimaryLabel}" PrimaryIcon="{Binding #root.PrimaryIcon}"
+                            CloseCommand="{Binding #root.CloseCommand}" CanClose="{Binding #root.CanClose}">
+        <controls:DialogActions.LeadingContent>
+            <Grid ColumnDefinitions="Auto,Auto">
+                <ProgressBar Classes="dialog-progress header-progress" Value="{Binding #root.Progress}"
+                              IsVisible="{Binding #root.ShowProgress}"/>
+                <Button x:Name="StopButton" Grid.Column="1" Classes="icon-action"
+                        Command="{Binding #root.StopCommand}" IsVisible="{Binding #root.ShowStop}"
+                        ToolTip.Tip="STOP" AutomationProperties.Name="STOP">
+                    <TextBlock Classes="bt-text emoji" Text="{Binding #root.StopIcon}"/>
+                </Button>
+            </Grid>
+        </controls:DialogActions.LeadingContent>
+    </controls:DialogActions>
+</UserControl>

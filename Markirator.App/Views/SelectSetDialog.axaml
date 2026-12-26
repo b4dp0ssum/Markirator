@@ -1,0 +1,27 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Sets"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.SelectSetDialog"
+        x:Name="Dialog"
+        x:DataType="vm:SelectSetDialogViewModel"
+        DialogWidth="620" DialogHeight="440"
+        Title="Add files to set"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryIcon="" PrimaryLabel="ADD"
+                                PrimaryCommand="{Binding AddCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+    <Grid Classes="form-root select-set-form">
+        <DataGrid Classes="select-set"
+                  ItemsSource="{Binding Sets}" SelectedItem="{Binding SelectedSet}"
+                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="None"
+                  CanUserResizeColumns="True" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:DataType="vm:SetNodeViewModel" Binding="{Binding FullPath}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</views:OverlayDialog>

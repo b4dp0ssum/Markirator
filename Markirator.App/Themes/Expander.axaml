@@ -1,0 +1,57 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="Expander.form-section">
+        <Style.Resources>
+            <Thickness x:Key="ExpanderChevronMargin">6,0,4,0</Thickness>
+            <x:Double x:Key="ExpanderChevronButtonSize">20</x:Double>
+
+            <!-- Fluent paints the header and chevron separately in each state. -->
+            <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderHeaderBackgroundDisabled" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderChevronBackground" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderChevronBackgroundPointerOver" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderChevronBackgroundPressed" Color="Transparent" />
+            <SolidColorBrush x:Key="ExpanderChevronBackgroundDisabled" Color="Transparent" />
+
+            <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderHeaderBorderBrushDisabled" Color="{DynamicResource SystemBgMediumDark}" />
+            <SolidColorBrush x:Key="ExpanderHeaderForegroundPointerOver" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderHeaderForegroundPressed" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderHeaderForegroundDisabled" Color="{DynamicResource SystemFgLight}" Opacity="0.4" />
+            <SolidColorBrush x:Key="ExpanderChevronForeground" Color="{DynamicResource SystemFgLight}" />
+            <SolidColorBrush x:Key="ExpanderChevronForegroundPointerOver" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderChevronForegroundPressed" Color="{DynamicResource SystemFgMedium}" />
+            <SolidColorBrush x:Key="ExpanderChevronForegroundDisabled" Color="{DynamicResource SystemFgLight}" Opacity="0.4" />
+        </Style.Resources>
+
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultHeight}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="CornerRadius" Value="2" />
+
+        <!-- Override the app-wide ToggleButton alignment and padding for the header. -->
+        <Style Selector="^ /template/ ToggleButton#ExpanderHeader">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="4,0,0,0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemBgMediumDark}" />
+        </Style>
+
+        <!-- The nested form-row supplies the usual spacing below the header. -->
+        <Style Selector="^ /template/ Border#ExpanderContent">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </Style>
+
+</Styles>

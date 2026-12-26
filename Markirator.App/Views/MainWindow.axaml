@@ -1,0 +1,675 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.MainWindow"
+        xmlns:sets="using:Markirator.App.ViewModels.Sets"
+        xmlns:files="using:Markirator.App.ViewModels.Files"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="using:Avalonia.Controls"
+        xmlns:views="using:Markirator.App.Views"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="Markirator.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding WindowTitle}"
+        Width="900" Height="600"
+        MinWidth="702" MinHeight="410"
+        Background="{DynamicResource SystemBgDarkest}">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid x:Name="RootGrid" RowDefinitions="*,Auto">
+        <!-- Gallery tree -->
+        <Border x:Name="ContentBorder" Grid.Row="0" Padding="0" IsEnabled="{Binding !Dialogs.IsOpen}">
+            <Grid x:Name="ContentGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="150"></ColumnDefinition>
+                    <ColumnDefinition Width="0"></ColumnDefinition>
+                    <ColumnDefinition Width="2*" MinWidth="150"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" RowDefinitions="*,0,*">
+                <Grid x:Name="GalleriesPanel" Grid.Row="0" RowDefinitions="Auto,*">
+                    <Border x:Name="GalleriesToolbar" Grid.Row="0" Classes="toolbar">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="GalleriesHeaderText" Classes="panel-title" Text="GALLERIES"/>
+
+                            <StackPanel x:Name="GalleriesToolbarPanel" Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                                <!--SETTINGS-->
+                                <Button x:Name="SettingsButton" Classes="icon-action" Command="{Binding OpenSettingsCommand}" ToolTip.Tip="Settings">
+                                    <TextBlock Classes="bt-text emoji" Text="&#xF0493;" FontSize="16" HorizontalAlignment="Center"/>
+                                </Button>
+                                <Button Classes="icon-action" Command="{Binding OpenTaggingHotkeysCommand}"
+                                        ToolTip.Tip="Manual tagging shortcuts (Ctrl+1–5: UserRate)">
+                                    <TextBlock Classes="bt-text emoji" Text="⌨" FontSize="16" HorizontalAlignment="Center"/>
+                                </Button>
+
+                                <!-- Add a new gallery button -->
+                                <Button x:Name="AddGalleryButton" Classes="icon-action" Command="{Binding AddGalleryCommand}" ToolTip.Tip="Add gallery">
+                                    <TextBlock x:Name="AddGalleryButtonIcon" Classes="bt-text emoji" Text="" FontSize="20" HorizontalAlignment="Center"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <TreeView x:Name="GalleryTreeView"
+                              Classes="panel-content"
+                              Grid.Row="1"
+                              ItemsSource="{Binding Galleries}"
+                              SelectedItem="{Binding SelectedGallery}"
+                              Margin="0">
+                        <TreeView.Styles>
+                            <Style Selector="TreeViewItem">
+                                <Setter Property="ContextFlyout">
+                                    <Setter.Value>
+                                        <MenuFlyout x:CompileBindings="False">
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.ReindexGalleryCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰑐"/>
+                                                        <TextBlock Text="Reindex"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.AutoTagCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰚩"/>
+                                                        <TextBlock Text="Auto-tag (WD14)"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.YoloTagCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰊠"/>
+                                                        <TextBlock Text="Auto-tag (YOLO)"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.LlmDescribeCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰭹"/>
+                                                        <TextBlock Text="Describe (LLM)"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.GroupImagesClipCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="&#xF02F9;"/>
+                                                        <TextBlock Text="Group images (CLIP)"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.GroupImagesPerceptualHashCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="&#xF018F;"/>
+                                                        <TextBlock Text="Find similar copies (pHash)"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.RestoreCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰑐"/>
+                                                        <TextBlock Text="Restore"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.ImportToXnViewCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰈮"/>
+                                                        <TextBlock Text="Import to XnView"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.ImportFromXnViewCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰈮"/>
+                                                        <TextBlock Text="Import from XnView"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <Separator IsVisible="{Binding IsGallery}"/>
+                                            <MenuItem IsVisible="{Binding IsGallery}"
+                                                      Command="{Binding $parent[TreeView].DataContext.EditGalleryCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰏫"/>
+                                                        <TextBlock Text="Edit gallery"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem IsVisible="{Binding IsGallery}"
+                                                      Command="{Binding $parent[TreeView].DataContext.CloneGalleryCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰆑"/>
+                                                        <TextBlock Text="Clone gallery"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem IsVisible="{Binding IsGallery}"
+                                                      Command="{Binding $parent[TreeView].DataContext.DeleteGalleryCommand}"
+                                                      CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                        <TextBlock Text="Delete gallery"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                        </MenuFlyout>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </TreeView.Styles>
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="2">
+                                    <TextBlock Text="{Binding IsGallery, Converter={StaticResource BoolToIconConverter}}"
+                                               FontFamily="{StaticResource BaseFontFamily}"
+                                               VerticalAlignment="Center"
+                                               FontSize="20"/>
+                                    <TextBlock Text="{Binding Name}"
+                                               VerticalAlignment="Center"
+                                               FontWeight="{Binding IsGallery, Converter={StaticResource BoolToBoldConverter}}"/>
+                                    <TextBlock Text="{Binding TotalFileCount, StringFormat=({0})}"
+                                               VerticalAlignment="Center"
+                                               FontSize="11"
+                                               Opacity="0.5"/>
+                                    <TextBlock Text="●"
+                                               Foreground="#4CAF50"
+                                               FontSize="8"
+                                               VerticalAlignment="Center"
+                                               ToolTip.Tip="All files tagged"
+                                               IsVisible="{Binding AllTagged}"/>
+                                    <TextBlock Text="●"
+                                               Foreground="#FFA726"
+                                               FontSize="8"
+                                               VerticalAlignment="Center"
+                                               ToolTip.Tip="Some files tagged"
+                                               IsVisible="{Binding PartiallyTagged}"/>
+                                </StackPanel>
+                                <TreeDataTemplate.ItemsSource>
+                                    <Binding Path="Children"/>
+                                </TreeDataTemplate.ItemsSource>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+
+                </Grid>
+
+                <GridSplitter Grid.Row="1" Classes="panel-splitter horizontal"/>
+
+                <Grid x:Name="SetsPanel" Grid.Row="2" RowDefinitions="Auto,*">
+                    <Border x:Name="SetsToolbar" Grid.Row="0" Classes="toolbar">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Border x:Name="SetsRootDropTarget" Classes="set-drop-surface"
+                                    DragDrop.AllowDrop="True"
+                                    ToolTip.Tip="Drop a set here to move it to the root level">
+                                <TextBlock x:Name="SetsHeaderText" Classes="panel-title" Text="SETS"/>
+                            </Border>
+                            <Button Grid.Column="1" Classes="icon-action" Command="{Binding AddRootSetCommand}" ToolTip.Tip="Add root set">
+                                <TextBlock Classes="bt-text emoji" Text="" FontSize="16" HorizontalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <TreeView x:Name="SetsTreeView" Grid.Row="1"
+                              Classes="panel-content"
+                              DragDrop.AllowDrop="True"
+                              ItemsSource="{Binding Sets}" SelectedItem="{Binding SelectedSet}">
+                        <TreeView.Styles>
+                            <Style Selector="TreeViewItem" x:DataType="sets:SetNodeViewModel">
+                                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                                <Setter Property="Classes.setDropTarget" Value="{Binding IsDropTarget}"/>
+                                <Setter Property="ContextFlyout">
+                                    <Setter.Value>
+                                        <MenuFlyout x:CompileBindings="False">
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.AddChildSetCommand}" CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text=""/>
+                                                        <TextBlock Text="Create nested set"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.RenameSetCommand}" CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰏫"/>
+                                                        <TextBlock Text="Rename set"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.DeleteSetCommand}" CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                        <TextBlock Text="Delete set"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                            <MenuItem Command="{Binding $parent[TreeView].DataContext.DuplicateSetCommand}" CommandParameter="{Binding}">
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Classes="menu-icon" Text="󰆑"/>
+                                                        <TextBlock Text="Duplicate set"/>
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                            </MenuItem>
+                                        </MenuFlyout>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </TreeView.Styles>
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate x:DataType="sets:SetNodeViewModel" ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="3">
+                                    <TextBlock Text="󰉋" Classes="emoji" FontSize="20" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding FullPath}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </Grid>
+                </Grid>
+
+                <!-- Splitter between the tree and files -->
+                <GridSplitter x:Name="TreeFilesSplitter"
+                    Grid.Column="1"
+                    Classes="panel-splitter vertical"/>
+
+                <Grid x:Name="RightPanel" Grid.Column="2">
+
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="242"></ColumnDefinition>
+                        <ColumnDefinition Width="0"></ColumnDefinition>
+                        <ColumnDefinition Width="*" MinWidth="150"></ColumnDefinition>
+                      </Grid.ColumnDefinitions>
+
+                    <!-- Files panel -->
+                    <Grid x:Name="FilesPanel" Grid.Column="0" RowDefinitions="Auto,*,Auto">
+                        <Border x:Name="FilesToolbar" Grid.Row="0" Classes="toolbar">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <TextBlock x:Name="FilesHeaderText" Classes="panel-title" Text="FILES"/>
+                                <Button x:Name="FileSearchButton" Grid.Column="1"
+                                        Command="{Binding OpenFileSearchCommand}" Padding="6,0" BorderThickness="0"
+                                        ToolTip.Tip="Choose search type and edit search / filter parameters">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Classes="bt-text emoji" Text="" FontSize="20"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="ClearSearchButton" Grid.Column="2" Classes="icon-action" Command="{Binding ClearSearchCommand}" ToolTip.Tip="Clear search / filter" IsVisible="{Binding CanClearSearch}">
+                                    <TextBlock Classes="bt-text emoji" Text="&#xF0156;" FontSize="20" HorizontalAlignment="Center"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="FilesDataGridBorder"
+                                Grid.Row="1"
+                                Padding="0"
+                                BorderThickness="0"
+                                Margin="0">
+                            <DataGrid x:Name="FilesDataGrid"
+                                      Classes="panel-content"
+                                      ItemsSource="{Binding FilesView}"
+                                      SelectedItem="{Binding SelectedFile}"
+                                      AutoGenerateColumns="False"
+                                      CanUserResizeColumns="True"
+                                      CanUserSortColumns="True"
+                                      IsReadOnly="True"
+                                      SelectionMode="Extended"
+                                      SelectionChanged="OnFilesSelectionChanged">
+                                <DataGrid.Styles>
+                                    <Style Selector="DataGridRow">
+                                        <Setter Property="ContextFlyout">
+                                            <Setter.Value>
+                                                <MenuFlyout x:CompileBindings="False">
+                                                    <MenuItem Command="{Binding $parent[DataGrid].DataContext.OpenFileCommand}"
+                                                              CommandParameter="{Binding}">
+                                                        <MenuItem.Header>
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Classes="menu-icon" Text="󰏌"/>
+                                                                <TextBlock Text="Open file"/>
+                                                            </StackPanel>
+                                                        </MenuItem.Header>
+                                                    </MenuItem>
+                                                    <MenuItem Command="{Binding $parent[DataGrid].DataContext.ShowInExplorerCommand}"
+                                                              CommandParameter="{Binding}">
+                                                        <MenuItem.Header>
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Classes="menu-icon" Text="󰉋"/>
+                                                                <TextBlock Text="Show in Explorer"/>
+                                                            </StackPanel>
+                                                        </MenuItem.Header>
+                                                    </MenuItem>
+                                                    <MenuItem Command="{Binding $parent[DataGrid].DataContext.CopySelectedFilesCommand}">
+                                                        <MenuItem.Header>
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Classes="menu-icon" Text="&#xF018F;"/>
+                                                                <TextBlock Text="Copy selected files to folder..."/>
+                                                            </StackPanel>
+                                                        </MenuItem.Header>
+                                                    </MenuItem>
+                                                     <Separator/>
+                                                     <MenuItem Command="{Binding $parent[DataGrid].DataContext.RestoreFilesCommand}"
+                                                               CommandParameter="{Binding}">
+                                                         <MenuItem.Header>
+                                                             <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                 <TextBlock Classes="menu-icon" Text="󰑐"/>
+                                                                 <TextBlock Text="Restore"/>
+                                                             </StackPanel>
+                                                         </MenuItem.Header>
+                                                     </MenuItem>
+                                                     <MenuItem Command="{Binding $parent[DataGrid].DataContext.AddSelectedFilesAttributesCommand}">
+                                                         <MenuItem.Header>
+                                                             <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                 <TextBlock Classes="menu-icon" Text=""/>
+                                                                 <TextBlock Text="Add attributes..."/>
+                                                             </StackPanel>
+                                                         </MenuItem.Header>
+                                                     </MenuItem>
+                                                     <MenuItem Command="{Binding $parent[DataGrid].DataContext.ClearSelectedFilesAttributesCommand}">
+                                                         <MenuItem.Header>
+                                                             <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                 <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                                 <TextBlock Text="Clear all attributes"/>
+                                                             </StackPanel>
+                                                         </MenuItem.Header>
+                                                     </MenuItem>
+                                                      <MenuItem Command="{Binding $parent[DataGrid].DataContext.AddFilesToSetCommand}">
+                                                          <MenuItem.Header>
+                                                              <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                  <TextBlock Classes="menu-icon" Text=""/>
+                                                                  <TextBlock Text="Add to set"/>
+                                                              </StackPanel>
+                                                          </MenuItem.Header>
+                                                      </MenuItem>
+                                                      <MenuItem IsVisible="{Binding $parent[DataGrid].DataContext.IsSetOpen}"
+                                                                Command="{Binding $parent[DataGrid].DataContext.RemoveFilesFromSetCommand}">
+                                                          <MenuItem.Header>
+                                                              <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                  <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                                  <TextBlock Text="Remove from set"/>
+                                                              </StackPanel>
+                                                          </MenuItem.Header>
+                                                      </MenuItem>
+                                                      <MenuItem Command="{Binding $parent[DataGrid].DataContext.DeleteSelectedFilesCommand}">
+                                                        <MenuItem.Header>
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                                <TextBlock Text="Delete selected files"/>
+                                                            </StackPanel>
+                                                        </MenuItem.Header>
+                                                    </MenuItem>
+                                                </MenuFlyout>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGrid.Styles>
+
+                                <DataGrid.Columns>
+                                    <!-- Visibility is bound to HasImageGroups in MainWindow.axaml.cs -->
+                                    <DataGridTemplateColumn Header="Group"
+                                                            SortMemberPath="GroupOrder"
+                                                            Width="Auto"
+                                                            MinWidth="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate x:DataType="files:FileInfoViewModel">
+                                                <TextBlock Text="{Binding GroupName}"
+                                                           Theme="{DynamicResource DataGridCellTextBlockTheme}"
+                                                           ToolTip.Tip="{Binding GroupDetails}"
+                                                           VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn x:DataType="files:FileInfoViewModel"
+                                                        Header="Name"
+                                                        Binding="{Binding Name}"
+                                                        Width="*"/>
+                                    <!-- Visibility is bound to MainWindowViewModel.IsScoreVisible in MainWindow.axaml.cs -->
+                                    <DataGridTextColumn x:DataType="files:FileInfoViewModel"
+                                                        Header="Score"
+                                                        Binding="{Binding ScoreText}"
+                                                        Width="Auto"
+                                                        MinWidth="60"/>
+                                    <DataGridTextColumn x:DataType="files:FileInfoViewModel"
+                                                        Header="Attributes"
+                                                        Binding="{Binding AttributeCount}"
+                                                        Width="Auto"
+                                                        MinWidth="80"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <!-- Files status bar: search parameters, status, and record count -->
+                        <Border x:Name="FilesStatusBar" Grid.Row="2" Classes="status-bar">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <TextBlock x:Name="SearchSummaryText" Grid.Column="0" Classes="status-text dim"
+                                           Text="{Binding SearchSummary}" ToolTip.Tip="{Binding SearchSummary}"
+                                           Margin="0,0,8,0"/>
+
+                                <TextBlock x:Name="FilesSearchStatusText"
+                                           Grid.Column="1"
+                                           Classes="status-text"
+                                           Text="{Binding SearchStatus}"
+                                           IsVisible="{Binding SearchStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                                <TextBlock x:Name="FilesCountStatusText"
+                                           Grid.Column="1"
+                                           Classes="status-text dim"
+                                           Text="{Binding Files.Count, StringFormat='{}{0} file(s)'}"
+                                           IsVisible="{Binding SearchStatus, Converter={x:Static StringConverters.IsNullOrEmpty}}"/>
+
+                                <ProgressBar x:Name="SearchProgressBar"
+                                              Grid.Column="2"
+                                             Classes="status-progress"
+                                             IsIndeterminate="True"
+                                             IsVisible="{Binding IsSearching}"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Splitter between files and attributes -->
+                    <GridSplitter x:Name="FilesAttributesSplitter"
+                                  Grid.Column="1"
+                                  Classes="panel-splitter vertical"/>
+
+                    <!-- Right column: attributes above, preview below -->
+                    <Grid x:Name="AttributesPreviewPanel" Grid.Column="2" HorizontalAlignment="Stretch">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" MinHeight="80"/>
+                            <RowDefinition Height="0"/>
+                            <RowDefinition Height="2*" MinHeight="80"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Attributes panel -->
+                        <Grid x:Name="AttributesPanel" Grid.Row="0" Grid.RowSpan="{Binding AttributesRowSpan}" RowDefinitions="Auto,*" HorizontalAlignment="Stretch">
+                            <Border x:Name="AttributesToolbar" Grid.Row="0" Classes="toolbar">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock x:Name="AttributesHeaderText" Classes="panel-title" Text="ATTRIBUTES"/>
+
+                                    <StackPanel x:Name="AttributesToolbarPanel" Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                                        <!-- Add a new attribute button -->
+                                        <Button x:Name="AddAttributeButton" Classes="icon-action" Command="{Binding AddAttributeCommand}" ToolTip.Tip="Add attribute">
+                                            <TextBlock x:Name="AddAttributeButtonIcon" Classes="bt-text emoji" Text="" FontSize="20" HorizontalAlignment="Center"/>
+                                        </Button>
+
+                                        <!-- Show / hide the preview panel -->
+                                        <ToggleButton x:Name="TogglePreviewButton" IsChecked="{Binding IsPreviewVisible, Mode=TwoWay}" Padding="0" BorderThickness="0" ToolTip.Tip="Show / hide preview">
+                                            <TextBlock x:Name="TogglePreviewButtonIcon" Classes="bt-text emoji" Text="&#xF02E9;" FontSize="18" HorizontalAlignment="Center"/>
+                                        </ToggleButton>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Attributes DataGrid -->
+                            <DataGrid Grid.Row="1"
+                                        x:Name="AttributesDataGrid"
+                                        Classes="panel-content"
+                                        ItemsSource="{Binding Attributes}"
+                                        SelectedItem="{Binding SelectedAttribute}"
+                                        AutoGenerateColumns="False"
+                                        CanUserResizeColumns="True"
+                                        CanUserSortColumns="True"
+                                        IsReadOnly="True"
+                                        HorizontalScrollBarVisibility="Auto"
+                                        SelectionMode="Extended"
+                                        SelectionChanged="OnAttributesSelectionChanged"
+                                        DoubleTapped="OnAttributesDataGridDoubleTapped">
+                                <DataGrid.Styles>
+                                    <Style Selector="DataGridRow">
+                                        <Setter Property="ContextFlyout">
+                                            <Setter.Value>
+                                                <MenuFlyout x:CompileBindings="False">
+                                                    <MenuItem Command="{Binding $parent[DataGrid].DataContext.DeleteSelectedAttributesCommand}">
+                                                        <MenuItem.Header>
+                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                <TextBlock Classes="menu-icon" Text="󰆴"/>
+                                                                <TextBlock Text="Delete selected attributes"/>
+                                                            </StackPanel>
+                                                        </MenuItem.Header>
+                                                    </MenuItem>
+                                                </MenuFlyout>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </DataGrid.Styles>
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Name"
+                                                        Binding="{Binding Name}"
+                                                        Width="*"
+                                                        MinWidth="100"/>
+                                    <DataGridTextColumn Header="Value"
+                                                        Binding="{Binding Value}"
+                                                        Width="*"
+                                                        MinWidth="100"/>
+                                    <DataGridTextColumn Header="Date"
+                                                        Binding="{Binding Timestamp, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                                        MinWidth="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+
+                        <!-- Splitter between attributes and preview -->
+                        <GridSplitter x:Name="AttributesPreviewSplitter"
+                                      Grid.Row="1"
+                                      Classes="panel-splitter horizontal"
+                                      IsVisible="{Binding IsPreviewVisible}"/>
+
+                        <!-- Selected file preview panel -->
+                        <Grid x:Name="PreviewPanel" Grid.Row="2" RowDefinitions="Auto,*" IsVisible="{Binding IsPreviewVisible}">
+
+                            <Border x:Name="PreviewToolbar" Grid.Row="0" Classes="toolbar">
+                                <Grid x:Name="PreviewHeader" ColumnDefinitions="Auto,*" MinHeight="{DynamicResource DefaultHeight}">
+                                    <TextBlock x:Name="PreviewHeaderText" Classes="panel-title" Text="PREVIEW"/>
+
+                                    <TextBlock x:Name="PreviewFileNameText"
+                                               Grid.Column="1"
+                                               Text="{Binding SelectedFile.Name}"
+                                               Margin="8,0,0,0"
+                                               FontSize="{DynamicResource H7FontSize}"
+                                               Opacity="0.35"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="PreviewBorder"
+                                    Grid.Row="1"
+                                    Margin="0"
+                                    Padding="4"
+                                    Background="{DynamicResource SystemBgDark}"
+                                    BorderBrush="{DynamicResource SystemBgMediumDark}">
+                                <Panel>
+                                    <Image x:Name="PreviewImageControl"
+                                           Source="{Binding PreviewImage}"
+                                           Stretch="Uniform"
+                                           StretchDirection="DownOnly"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                                    <TextBlock x:Name="PreviewStatusText"
+                                               Text="{Binding PreviewStatus}"
+                                               Opacity="0.4"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               IsVisible="{Binding PreviewStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                                    <ProgressBar x:Name="PreviewLoadingBar"
+                                                 IsIndeterminate="True"
+                                                 IsVisible="{Binding IsPreviewLoading}"
+                                                 Width="80"
+                                                 Height="6"
+                                                 HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center"
+                                                 Foreground="{DynamicResource SystemOrangeDim}"
+                                                 Background="{DynamicResource SystemBgLightDark}"/>
+                                </Panel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Shared main window status bar: operation status and progress -->
+        <Border x:Name="MainStatusBar" Grid.Row="1" Classes="status-bar main-status-bar"
+                IsEnabled="{Binding !Dialogs.IsOpen}">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock x:Name="OperationStatusText"
+                           Grid.Column="0"
+                           Classes="status-text"
+                           Text="{Binding IndexStatus}"
+                           IsVisible="{Binding IsIndexing}"/>
+
+                <TextBlock x:Name="IdleStatusText"
+                           Grid.Column="0"
+                           Classes="status-text dim"
+                           Text="Ready"
+                           IsVisible="{Binding !IsIndexing}"/>
+
+                <ProgressBar x:Name="IndexingProgressBar"
+                             Grid.Column="1"
+                             Classes="status-progress"
+                             Value="{Binding IndexProgress}"
+                             IsIndeterminate="{Binding IsIndexIndeterminate}"
+                             IsVisible="{Binding IsIndexing}"/>
+
+                <Button x:Name="CancelIndexingButton"
+                        Grid.Column="2"
+                        Classes="status-action"
+                        Command="{Binding CancelIndexingCommand}"
+                        IsVisible="{Binding IsIndexing}"
+                        ToolTip.Tip="Stop current operation">
+                    <TextBlock Classes="bt-text emoji" Text="&#xF00D;" FontSize="12" HorizontalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <views:DialogOverlayHost x:Name="DialogOverlayHost" Grid.RowSpan="2" DataContext="{Binding Dialogs}"/>
+    </Grid>
+</Window>

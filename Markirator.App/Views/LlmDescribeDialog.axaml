@@ -1,0 +1,81 @@
+﻿<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Tagging"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="300"
+        x:Class="Markirator.App.Views.LlmDescribeDialog"
+        x:Name="Dialog"
+        x:DataType="vm:LlmDescribeDialogViewModel"
+        Title="LLM Describe"
+        DialogWidth="560"
+        CanDismiss="{Binding CanClose}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:ProcessingDialogActions DataContext="{Binding #Dialog.DataContext}"
+                                          Progress="{Binding Progress}" ShowProgress="{Binding IsRunning}"
+                                          ShowStop="{Binding IsBusy}" StopCommand="{Binding CancelCommand}"
+                                          PrimaryCommand="{Binding StartCommand}"
+                                          CloseCommand="{Binding CloseCommand}" CanClose="{Binding CanClose}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+
+        <!-- Endpoint -->
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="80,*">
+            <TextBlock Grid.Column="0" Text="Endpoint" VerticalAlignment="Center"/>
+            <TextBlock Classes="form-field" Grid.Column="1" Text="{Binding Endpoint}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Model -->
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="80,*">
+            <TextBlock Grid.Column="0" Text="Model" VerticalAlignment="Center"/>
+            <TextBlock Classes="form-field" Grid.Column="1" Text="{Binding ModelName}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Qdrant -->
+        <Grid Classes="form-row llm-status-row" Grid.Row="2" ColumnDefinitions="80,*,96" IsEnabled="{Binding CanEdit}">
+            <TextBlock Grid.Column="0" Text="Qdrant" VerticalAlignment="Center"/>
+            <TextBlock Classes="form-field" Grid.Column="1" Text="{Binding QdrantStatus}" VerticalAlignment="Center"/>
+            <controls:IconButton Grid.Column="2"
+                                 Icon="&#xF01BC;"
+                                 Label="QDRANT"
+                                 Command="{Binding StartQdrantCommand}"
+                                 IsVisible="{Binding IsStartQdrantVisible}"/>
+        </Grid>
+
+        <!-- Embeddings -->
+        <Grid Classes="form-row llm-status-row" Grid.Row="3" ColumnDefinitions="80,*,96" IsEnabled="{Binding CanEdit}">
+            <TextBlock Grid.Column="0" Text="Embeddings" VerticalAlignment="Center"/>
+            <TextBlock Classes="form-field" Grid.Column="1" Text="{Binding EmbeddingsStatus}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            <controls:IconButton Grid.Column="2"
+                                 Icon="&#xF0450;"
+                                 Label="REINDEX"
+                                 Command="{Binding ReindexCommand}"
+                                 IsVisible="{Binding IsReindexVisible}"/>
+        </Grid>
+
+        <!-- Rewrite -->
+        <Grid Classes="form-row" Grid.Row="4" ColumnDefinitions="Auto,*" IsEnabled="{Binding CanEdit}">
+            <CheckBox Grid.Column="0"
+                      IsChecked="{Binding RewriteExisting}"
+                      Content="Re-describe files that already have a description"/>
+        </Grid>
+
+        <!-- Progress -->
+        <Grid Classes="form-row" Grid.Row="5" ColumnDefinitions="80,*" IsVisible="{Binding IsRunning}">
+            <TextBlock Grid.Column="0" Text="Progress" VerticalAlignment="Center"/>
+            <TextBlock Classes="form-field" Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0} / {1}">
+                        <Binding Path="ProcessedFiles"/>
+                        <Binding Path="TotalFiles"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Markirator.App.Views.Controls.DialogActions"
+             x:Name="root">
+    <StackPanel Orientation="Horizontal">
+        <Button x:Name="PrimaryButton" Classes="icon-action"
+                Command="{Binding #root.PrimaryCommand}"
+                IsEnabled="{Binding #root.CanExecutePrimary}"
+                IsVisible="{Binding #root.PrimaryCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                ToolTip.Tip="{Binding #root.PrimaryLabel}" AutomationProperties.Name="{Binding #root.PrimaryLabel}">
+            <TextBlock Classes="bt-text emoji" Text="{Binding #root.PrimaryIcon}"/>
+        </Button>
+        <Button x:Name="CloseButton" Classes="icon-action"
+                Command="{Binding #root.CloseCommand}" IsEnabled="{Binding #root.CanClose}"
+                ToolTip.Tip="{Binding #root.CloseLabel}" AutomationProperties.Name="{Binding #root.CloseLabel}">
+            <TextBlock Classes="bt-text emoji" Text=""/>
+        </Button>
+        <ContentControl Content="{Binding #root.LeadingContent}"
+                        VerticalContentAlignment="Center"/>
+    </StackPanel>
+</UserControl>

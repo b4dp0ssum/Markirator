@@ -1,0 +1,101 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Files"
+        xmlns:model="clr-namespace:Markirator.Core.UseCases.Complex.FindRestoreMatches;assembly=Markirator.Core"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.RestoreDialog"
+        x:Name="Dialog"
+        x:DataType="vm:RestoreDialogViewModel"
+        DialogWidth="900" DialogHeight="650"
+        Title="Restore attributes"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HelpText>Matches use SHA-256. Existing attributes are kept; missing name/value pairs are added.
+
+Missing files kept by Soft reindexing can be sources. Directories include subdirectories.</views:OverlayDialog.HelpText>
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}" PrimaryIcon="" PrimaryLabel="RESTORE"
+                                PrimaryCommand="{Binding ApplyCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+    <Grid Classes="form-root restore-form" RowDefinitions="Auto,*,Auto,Auto">
+        <Grid Classes="form-row" ColumnDefinitions="Auto,*,Auto" IsEnabled="{Binding !IsBusy}">
+            <TextBlock Text="Search in" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Scopes}" SelectedItem="{Binding SelectedScope}"
+                      HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="model:RestoreScope">
+                        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Label}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <controls:IconButton Grid.Column="2" Icon="󰍉" Label="FIND" Command="{Binding FindCommand}"/>
+        </Grid>
+        <DataGrid Grid.Row="1" Classes="form-row restore-matches"
+                  ItemsSource="{Binding Matches}" IsEnabled="{Binding !IsBusy}"
+                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                  CanUserResizeColumns="True" CanUserSortColumns="False" CanUserReorderColumns="False"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Target file" Width="2*" MinWidth="170">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:RestoreMatchViewModel">
+                            <TextBlock Classes="restore-cell" Text="{Binding TargetPath}" FontWeight="Bold"
+                                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding TargetPath}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Status" Width="100" MinWidth="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:RestoreMatchViewModel">
+                            <TextBlock Classes="restore-cell" Text="{Binding MatchStatus}"
+                                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding MatchStatus}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Source file" Width="2.4*" MinWidth="240">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:RestoreMatchViewModel">
+                            <ComboBox ItemsSource="{Binding Candidates}" SelectedItem="{Binding SelectedSource, Mode=TwoWay}"
+                                      IsVisible="{Binding HasCandidates}" HorizontalAlignment="Stretch"
+                                      PlaceholderText="Choose the source file..." AutomationProperties.Name="Source file">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="model:RestoreCandidate">
+                                        <StackPanel ToolTip.Tip="{Binding Attributes}">
+                                            <TextBlock Text="{Binding FilePath}" TextTrimming="CharacterEllipsis"
+                                                       ToolTip.Tip="{Binding FilePath}"/>
+                                            <TextBlock Text="{Binding GalleryName}" TextTrimming="CharacterEllipsis" Opacity="0.6"/>
+                                            <TextBlock Text="{Binding AttributeCount, StringFormat='{}{0} attribute(s)'}" Opacity="0.6"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Skip" Width="72" MinWidth="72">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:RestoreMatchViewModel">
+                            <CheckBox IsChecked="{Binding Skip, Mode=TwoWay}" IsVisible="{Binding HasCandidates}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      ToolTip.Tip="Skip this file" AutomationProperties.Name="Skip this file"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Grid Grid.Row="2" Classes="form-row restore-errors"
+              IsVisible="{Binding Errors, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <ScrollViewer MaxHeight="90">
+                <TextBlock Text="{Binding Errors}" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Grid>
+        <Border x:Name="RestoreStatusBar" Grid.Row="3" Classes="status-bar main-status-bar">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="RestoreStatusText" Classes="status-text"
+                           Text="{Binding Status}" ToolTip.Tip="{Binding Status}"/>
+                <ProgressBar Grid.Column="1" Classes="status-progress"
+                             IsIndeterminate="True" IsVisible="{Binding IsBusy}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</views:OverlayDialog>

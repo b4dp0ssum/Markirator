@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Markirator.App/Markirator.App.csproj" />
+  <Project Path="Markirator.Core/Markirator.Core.csproj" />
+  <Project Path="Markirator.ScreenshotTests/Markirator.ScreenshotTests.csproj" />
+  <Project Path="Markirator.Tests/Markirator.Tests.csproj" Id="8e6288fa-73a0-47e2-93c3-0d87b34aa28e" />
+</Solution>

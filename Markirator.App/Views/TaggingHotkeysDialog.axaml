@@ -1,0 +1,79 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Tagging"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.TaggingHotkeysDialog"
+        x:Name="Dialog"
+        x:DataType="vm:TaggingHotkeysDialogViewModel"
+        Title="Manual tagging shortcuts"
+        DialogWidth="760" DialogHeight="460"
+        CanDismiss="{Binding !IsSaving}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HelpText>Ctrl+1–5: UserRate = 1–5 (built-in, cannot be changed).
+
+A shortcut sets the tag value, then selects the next image in the same directory.
+
+UserRate is replaced; other tags are added without duplicates. Click a shortcut field and press the keys.</views:OverlayDialog.HelpText>
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}"
+                                PrimaryLabel="Save" CloseLabel="Cancel"
+                                PrimaryCommand="{Binding SaveCommand}" CloseCommand="{Binding CancelCommand}"
+                                CanExecutePrimary="{Binding !IsSaving}"/>
+    </views:OverlayDialog.HeaderActions>
+    <views:OverlayDialog.HeaderContent>
+        <Button Classes="icon-action"
+                Command="{Binding #Dialog.((vm:TaggingHotkeysDialogViewModel)DataContext).AddCommand}"
+                IsEnabled="{Binding !#Dialog.((vm:TaggingHotkeysDialogViewModel)DataContext).IsSaving}"
+                ToolTip.Tip="Add shortcut" AutomationProperties.Name="Add shortcut">
+            <TextBlock Classes="bt-text emoji" Text=""/>
+        </Button>
+    </views:OverlayDialog.HeaderContent>
+    <Grid Classes="form-root tagging-hotkeys-form" RowDefinitions="*,Auto">
+        <DataGrid Classes="tagging-hotkeys"
+                  ItemsSource="{Binding Hotkeys}" IsEnabled="{Binding !IsSaving}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserResizeColumns="True" CanUserSortColumns="False"
+                  CanUserReorderColumns="False">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Shortcut" Width="180" MinWidth="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:TaggingHotkeyRowViewModel">
+                            <TextBox Text="{Binding Gesture}" IsReadOnly="True" Watermark="Press shortcut"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Tag name" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:TaggingHotkeyRowViewModel">
+                            <TextBox Text="{Binding Name}" Watermark="Tag name"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Value" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:TaggingHotkeyRowViewModel">
+                            <TextBox Text="{Binding Value}" Watermark="Value"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="40" MinWidth="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:TaggingHotkeyRowViewModel">
+                            <Button Classes="icon-action"
+                                    Command="{Binding $parent[views:TaggingHotkeysDialog].((vm:TaggingHotkeysDialogViewModel)DataContext).RemoveCommand}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip.Tip="Remove shortcut" AutomationProperties.Name="Remove shortcut">
+                                <TextBlock Classes="bt-text emoji" Text="󰆴"/>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Grid Grid.Row="1" Classes="form-row"
+              IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Foreground="OrangeRed"/>
+        </Grid>
+    </Grid>
+</views:OverlayDialog>

@@ -1,0 +1,32 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Files"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.AttributeEditorDialog"
+        x:Name="Dialog"
+        x:DataType="vm:AttributeEditorDialogViewModel"
+        DialogWidth="400"
+        Title="Edit Attribute"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}"
+                                PrimaryCommand="{Binding OkCommand}" CloseCommand="{Binding CancelCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Grid Classes="form-root" RowDefinitions="Auto,Auto">
+
+        <!-- Name -->
+        <Grid Classes="form-row" Grid.Row="0" ColumnDefinitions="60,*">
+            <TextBlock Grid.Column="0" Text="Name" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding Name}"/>
+        </Grid>
+
+        <!-- Value -->
+        <Grid Classes="form-row" Grid.Row="1" ColumnDefinitions="60,*">
+            <TextBlock Grid.Column="0" Text="Value" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding Value}"/>
+        </Grid>
+
+    </Grid>
+</views:OverlayDialog>

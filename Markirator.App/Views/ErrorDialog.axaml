@@ -1,0 +1,55 @@
+<views:OverlayDialog xmlns="https://github.com/avaloniaui"
+        xmlns:views="using:Markirator.App.Views"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Markirator.App.ViewModels.Dialogs"
+        xmlns:controls="using:Markirator.App.Views.Controls"
+        x:Class="Markirator.App.Views.ErrorDialog"
+        x:Name="Dialog"
+        x:DataType="vm:ErrorDialogViewModel"
+        DialogWidth="{Binding DialogWidth}"
+        DialogHeight="{Binding DialogHeight}"
+        Title="{Binding Title}"
+        Background="{DynamicResource SystemBgDarkest}">
+    <views:OverlayDialog.HeaderActions>
+        <controls:DialogActions DataContext="{Binding #Dialog.DataContext}" CloseLabel="CLOSE"
+                                CloseCommand="{Binding CloseCommand}"/>
+    </views:OverlayDialog.HeaderActions>
+
+    <Grid Classes="form-root error-dialog-form" RowDefinitions="Auto,Auto,*">
+
+        <!-- Error message -->
+        <Grid Classes="form-row" Grid.Row="0" Grid.RowSpan="{Binding MessageRowSpan}">
+            <TextBox Classes="dialog-message inner"
+                     Classes.processing-report="{Binding IsReport}"
+                     Text="{Binding Message}"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     MaxHeight="{Binding MessageMaxHeight}"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+        </Grid>
+
+        <!-- Stack trace label -->
+        <Grid Classes="form-row" Grid.Row="1" IsVisible="{Binding ShowDetails}">
+            <TextBlock Text="STACK TRACE"
+                       FontSize="{DynamicResource BaseFontSize}"
+                       Opacity="0.5"/>
+        </Grid>
+
+        <!-- Stack trace -->
+        <TextBox Classes="inner"
+                 Grid.Row="2"
+                 IsVisible="{Binding ShowDetails}"
+                 Margin="{DynamicResource RowMargin}"
+                 Height="NaN"
+                 Text="{Binding Details}"
+                 IsReadOnly="True"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 VerticalAlignment="Stretch"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+
+    </Grid>
+</views:OverlayDialog>

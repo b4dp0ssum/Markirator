@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Markirator.App.ViewModels.Dialogs"
+             xmlns:views="using:Markirator.App.Views"
+             x:Class="Markirator.App.Views.DialogOverlayHost"
+             x:DataType="vm:DialogOverlayViewModel"
+             IsVisible="{Binding IsOpen}">
+    <Border Classes="dialog-backdrop">
+        <Grid x:Name="DialogArea" Margin="16" KeyboardNavigation.TabNavigation="Cycle">
+            <Border x:Name="DialogCard" Classes="dialog-card"
+                    Width="{Binding ActiveDialog.DialogWidth}"
+                    Height="{Binding ActiveDialog.DialogHeight}"
+                    MaxWidth="{Binding #DialogArea.Bounds.Width}"
+                    MaxHeight="{Binding #DialogArea.Bounds.Height}">
+                <Grid>
+                    <Grid RowDefinitions="Auto,*" Margin="{Binding #DialogFrame.BorderThickness}">
+                        <Border Classes="dialog-header">
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                                <Grid x:Name="HeaderTitleArea" ColumnDefinitions="Auto,*" Margin="8,0"
+                                      VerticalAlignment="Center">
+                                    <TextBlock x:Name="HeaderTitle" Classes="panel-title dialog-title"
+                                               Text="{Binding ActiveDialog.Title, Converter={x:Static views:DialogOverlayHost.TitleConverter}}"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               MaxWidth="{Binding #HeaderTitleArea.Bounds.Width}"/>
+                                    <TextBlock x:Name="HeaderTitleSuffix" Grid.Column="1" Classes="dialog-title-suffix"
+                                               Text="{Binding ActiveDialog.TitleSuffix}" TextTrimming="CharacterEllipsis"
+                                               IsVisible="{Binding ActiveDialog.TitleSuffix, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                </Grid>
+                                <ContentControl x:Name="HeaderActions" Grid.Column="1"
+                                                Content="{Binding ActiveDialog.HeaderActions}"
+                                                HorizontalContentAlignment="Right"
+                                                VerticalContentAlignment="Center"/>
+                                <Border x:Name="HeaderSeparator" Grid.Column="2" Classes="dialog-header-separator">
+                                    <Border.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="ActiveDialog.HeaderActions" Converter="{x:Static ObjectConverters.IsNotNull}"/>
+                                            <Binding Path="#SecondaryHeaderActions.IsVisible"/>
+                                        </MultiBinding>
+                                    </Border.IsVisible>
+                                </Border>
+                                <StackPanel x:Name="SecondaryHeaderActions" Grid.Column="3" Orientation="Horizontal">
+                                    <StackPanel.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                            <Binding Path="ActiveDialog.HeaderContent" Converter="{x:Static ObjectConverters.IsNotNull}"/>
+                                            <Binding Path="ActiveDialog.HelpText" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/>
+                                        </MultiBinding>
+                                    </StackPanel.IsVisible>
+                                    <ContentControl x:Name="HeaderContent"
+                                                    Content="{Binding ActiveDialog.HeaderContent}"
+                                                    VerticalContentAlignment="Center"/>
+                                    <Button x:Name="HelpButton" Classes="icon-action"
+                                            IsVisible="{Binding ActiveDialog.HelpText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                            AutomationProperties.Name="Dialog help">
+                                        <TextBlock Classes="bt-text emoji" Text=""/>
+                                        <ToolTip.Tip>
+                                            <TextBlock MaxWidth="440" TextWrapping="Wrap" Text="{Binding ActiveDialog.HelpText}"/>
+                                        </ToolTip.Tip>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="{Binding ActiveDialog.DialogHeight, Converter={x:Static views:DialogOverlayHost.ContentScrollingConverter}}">
+                            <ContentControl x:Name="DialogContent" Content="{Binding ActiveDialog}"
+                                            Focusable="True" IsTabStop="False"
+                                            HorizontalContentAlignment="Stretch"
+                                            VerticalContentAlignment="Stretch"/>
+                        </ScrollViewer>
+                    </Grid>
+                    <!-- Draw the outline after the content so opaque forms cannot cover the rounded corners. -->
+                    <Border x:Name="DialogFrame" Classes="dialog-frame"
+                            CornerRadius="{Binding #DialogCard.CornerRadius}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

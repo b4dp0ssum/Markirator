@@ -1,0 +1,61 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="FontFamily" Value="{DynamicResource BaseFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+    </Style>
+
+    <Style Selector="TextBlock.form-field">
+        <Setter Property="Margin" Value="{DynamicResource ColumnMargin}" />
+    </Style>
+
+    <Style Selector="TextBlock.note">
+        <Setter Property="Opacity" Value="0.7" />
+    </Style>
+
+    <Style Selector="TextBlock.dialog-title-suffix">
+        <Setter Property="Opacity" Value="0.6" />
+        <Setter Property="Margin" Value="6,0,0,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="TextBlock.bt-text">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="6,0,0,0" />
+    </Style>
+
+    <Style Selector="TextBlock.emoji">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style Selector="TextBlock.status-text">
+        <Setter Property="FontSize" Value="{DynamicResource BaseFontSize}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Opacity" Value="0.7" />
+    </Style>
+
+    <Style Selector="TextBlock.status-text.dim">
+        <Setter Property="Opacity" Value="0.35" />
+    </Style>
+
+    <Style Selector="TextBlock.header">
+        <Setter Property="Grid.Column" Value="0" />
+        <Setter Property="FontFamily" Value="{DynamicResource BoldFontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFgLight}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Opacity" Value="0.5" />
+    </Style>
+
+    <Style Selector="TextBlock.header-mark">
+        <Setter Property="Text" Value="//" />
+        <Setter Property="FontFamily" Value="{DynamicResource BoldFontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemBlue}" />
+    </Style>
+
+</Styles>

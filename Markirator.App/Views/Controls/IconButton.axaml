@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Markirator.App.Views.Controls.IconButton"
+             x:Name="root">
+    <Button Classes="form-action"
+            Command="{Binding #root.Command}"
+            CommandParameter="{Binding #root.CommandParameter}">
+        <Grid ColumnDefinitions="Auto,Auto" HorizontalAlignment="Center">
+            <TextBlock Grid.Column="0" Classes="bt-text emoji" Text="{Binding #root.Icon}" />
+            <TextBlock Grid.Column="1" Classes="bt-text" Text="{Binding #root.Label}" />
+        </Grid>
+    </Button>
+</UserControl>
